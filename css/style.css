@@ -1,0 +1,191 @@
+/* Borja Fierro-Leva — site styles
+   Palette taken from lichens on rock: pale thallus grey-green, basalt, moss, map-lichen chartreuse. */
+
+:root {
+  --thallus: #eceee8;   /* background */
+  --basalt: #1e2623;    /* text */
+  --stone: #56615b;     /* secondary text */
+  --moss: #33604a;      /* links */
+  --map-lichen: #b8c23a;/* current-page marker */
+  --rule: #cfd4cb;      /* hairlines */
+
+  --sans: 'Familjen Grotesk', system-ui, sans-serif;
+  --serif: 'Literata', Georgia, serif;
+  --measure: 40rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--thallus);
+  color: var(--basalt);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.site-header,
+main,
+.site-footer {
+  max-width: calc(var(--measure) + 3rem);
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* ---------- Links and focus ---------- */
+a {
+  color: var(--moss);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover { color: var(--basalt); text-decoration-thickness: 2px; }
+a:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--basalt);
+  color: var(--thallus);
+  padding: 0.4rem 0.8rem;
+  z-index: 10;
+}
+.skip:focus { top: 1rem; }
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-top: 1.75rem;
+  padding-bottom: 1rem;
+  font-family: var(--sans);
+}
+.site-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--basalt);
+  text-decoration: none;
+}
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: 0.98rem;
+}
+.site-header nav a {
+  color: var(--basalt);
+  text-decoration: none;
+  padding: 0.15rem 0;
+  border-bottom: 3px solid transparent;
+}
+.site-header nav a:hover { border-bottom-color: var(--rule); }
+.site-header nav a[aria-current="page"] { border-bottom-color: var(--map-lichen); }
+.site-header nav .lang { color: var(--stone); }
+
+/* ---------- Type ---------- */
+h1, h2, h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: 2.4rem; margin: 3rem 0 1rem; }
+h2 { font-size: 1.3rem; margin: 0 0 0.9rem; }
+h3 { font-size: 1.2rem; margin: 0 0 0.35rem; }
+h3 i { font-family: var(--serif); font-weight: 400; }
+
+p { margin: 0 0 1rem; }
+
+.lede { font-size: 1.15rem; color: var(--stone); max-width: 36rem; }
+
+/* ---------- Home hero ---------- */
+.hero { padding: 3.5rem 0 1.5rem; }
+.hero h1 {
+  font-size: clamp(2.7rem, 9vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin: 0 0 0.9rem;
+}
+.tagline {
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--stone);
+  margin: 0;
+}
+
+/* ---------- Sections ---------- */
+.prose { margin-top: 1.5rem; }
+.block {
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+ul.plain { list-style: none; margin: 0; padding: 0; }
+ul.plain li { margin-bottom: 0.5rem; }
+
+.project { margin-bottom: 2rem; }
+.project:last-child { margin-bottom: 0; }
+.meta { font-size: 0.93rem; color: var(--stone); margin-bottom: 0.5rem; }
+
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+.citation { font-size: 0.97rem; }
+ol.pubs { margin: 0; padding-left: 1.5rem; }
+ol.pubs li { margin-bottom: 1rem; }
+
+.note { color: var(--stone); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 4.5rem;
+  padding-bottom: 3rem;
+}
+.site-footer::before {
+  content: "";
+  display: block;
+  border-top: 1px solid var(--rule);
+  margin-bottom: 2rem;
+}
+.site-footer h2 { font-size: 1rem; margin-bottom: 0.8rem; }
+.contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+}
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--basalt);
+  text-decoration: none;
+}
+.contact a:hover span { text-decoration: underline; }
+.icon { width: 1.05em; height: 1.05em; fill: currentColor; flex: none; }
+
+@media (max-width: 30rem) {
+  body { font-size: 1rem; }
+  h1 { font-size: 2rem; margin-top: 2rem; }
+  .hero { padding-top: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
