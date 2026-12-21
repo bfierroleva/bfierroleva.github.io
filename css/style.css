@@ -229,7 +229,7 @@ figure { margin: 0; }
 .strip.three > .ph { aspect-ratio: 16 / 9; }
 .strip-link { margin-top: 0.9rem; }
 
-/* Gallery: justified rows that keep each photo's own proportions.
+/* Gallery: justified rows of equal height, based on each photo's own proportions.
    Each item sets --ar (width / height); 16:10 = 1.6 is the default format. */
 .gallery {
   --row-h: 9rem;
@@ -244,11 +244,12 @@ figure { margin: 0; }
   flex: var(--ar) 1 calc(var(--ar) * var(--row-h));
   margin: 0;
 }
+/* Every row has the same height (--row-h). Full rows stretch sideways to fill the width,
+   so a thumbnail may lose a little at top and bottom; the viewer always shows the whole photo. */
 .g-item img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: var(--ar);
+  height: var(--row-h);
   object-fit: cover;
   background: var(--rule);
 }

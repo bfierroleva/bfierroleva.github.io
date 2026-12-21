@@ -96,4 +96,41 @@
     }, n * 1200); // stagger figures so they do not all change at once
   });
 
+
+  // ---------- Gallery: one row height for all rows, chosen to crop as little as possible ----------
+  // All rows share the same height. Full rows stretch sideways to fill the width, which crops
+  // thumbnails a little at top and bottom. This picks the common height (within a sensible range)
+  // at which the full rows need the least stretching, so the crop stays small.
+  var gallery = document.querySelector('.gallery');
+  function layoutGallery() {
+    if (!gallery) return;
+    var figs = Array.prototype.slice.call(gallery.querySelectorAll('.g-item'));
+    if (!figs.length) return;
+    var ars = figs.map(function (f) { return parseFloat(getComputedStyle(f).getPropertyValue('--ar')) || 1.6; });
+    var W = gallery.clientWidth;
+    var gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
+    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    var minH = (W < 600 ? 7 : 11) * rem, maxH = (W < 600 ? 14 : 24) * rem;
+    var best = null;
+    for (var H = minH; H <= maxH; H += 2) {
+      var worst = 0, rowW = 0, n = 0, fullRows = 0;
+      for (var i = 0; i < ars.length; i++) {
+        var w = ars[i] * H;
+        if (n && rowW + gap + w > W) {           // close the current (full) row
+          var stretch = (W - gap * (n - 1)) / (rowW - gap * (n - 1));
+          worst = Math.max(worst, stretch); fullRows++;
+          rowW = 0; n = 0;
+        }
+        rowW += (n ? gap : 0) + w; n++;
+      }
+      if (!fullRows) continue;                   // everything in one unstretched row: not useful
+      if (!best || worst < best.worst - 0.001) best = { H: H, worst: worst };
+    }
+    gallery.style.setProperty('--row-h', (best ? best.H : 15 * rem) + 'px');
+  }
+  if (gallery) {
+    var gt;
+    window.addEventListener('resize', function () { clearTimeout(gt); gt = setTimeout(layoutGallery, 120); });
+    layoutGallery();
+  }
 })();
