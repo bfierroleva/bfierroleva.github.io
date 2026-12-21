@@ -310,6 +310,14 @@ figure { margin: 0; }
 }
 .project-fig.cycling .lb-item.active { opacity: 1; pointer-events: auto; }
 .strip > a { display: block; cursor: zoom-in; }
+/* Credit for photos by other people, shown on the photo itself */
+.lb-item { position: relative; }
+.credit {
+  position: absolute; right: 0; bottom: 0;
+  padding: 0.15rem 0.45rem;
+  font-family: var(--sans); font-size: 0.7rem; line-height: 1.4;
+  color: #eef0ea; background: rgba(20, 27, 24, 0.55);
+}
 .strip img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 
 /* YouTube videos (privacy-enhanced embed, loaded only when scrolled near) */
