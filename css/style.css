@@ -258,11 +258,13 @@ figure { margin: 0; }
 .lightbox {
   width: 100vw; height: 100vh; max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0;
-  background: #141b18;
+  background: rgba(20, 27, 24, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   color: var(--thallus);
 }
 .lightbox[open] { display: flex; align-items: center; justify-content: center; }
-.lightbox::backdrop { background: rgba(20, 27, 24, 0.6); }
+.lightbox::backdrop { background: transparent; }
 .lb-figure { margin: 0; display: flex; flex-direction: column; align-items: center; max-width: 92vw; }
 .lb-img { max-width: 92vw; max-height: 82vh; width: auto; height: auto; object-fit: contain; }
 .lb-caption {
