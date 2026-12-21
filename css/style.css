@@ -312,6 +312,11 @@ figure { margin: 0; }
 .strip > a { display: block; cursor: zoom-in; }
 .strip img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 
+/* YouTube videos (privacy-enhanced embed, loaded only when scrolled near) */
+.videos { display: grid; gap: 1.25rem; margin-bottom: 1.1rem; }
+.video { aspect-ratio: 16 / 9; background: var(--rule); }
+.video iframe { display: block; width: 100%; height: 100%; border: 0; }
+
 /* ---------- Desktop: sidebar layout ----------
    Name, menu and contact links in a left column; content on the right.
    Mobile keeps the single-column layout above. */
