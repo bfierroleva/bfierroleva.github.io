@@ -147,6 +147,7 @@ ol.pubs { margin: 0; padding-left: 1.5rem; }
 ol.pubs li { margin-bottom: 1rem; }
 
 .note { color: var(--stone); }
+.license { font-size: 0.9rem; color: var(--stone); }
 
 /* ---------- Footer ---------- */
 .site-footer {
