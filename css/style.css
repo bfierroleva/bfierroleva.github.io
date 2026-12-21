@@ -18,6 +18,9 @@
 
 html { -webkit-text-size-adjust: 100%; }
 
+/* Images never overflow their container */
+img { max-width: 100%; height: auto; }
+
 body {
   margin: 0;
   background: var(--thallus);
