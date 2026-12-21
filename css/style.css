@@ -189,3 +189,55 @@ ol.pubs li { margin-bottom: 1rem; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Desktop: sidebar layout ----------
+   Name, menu and contact links in a left column; content on the right.
+   Mobile keeps the single-column layout above. */
+@media (min-width: 62rem) {
+  body {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 44rem);
+    grid-template-rows: auto 1fr;
+    column-gap: 5rem;
+    justify-content: center;
+    padding: 0 2.5rem;
+    font-size: 1.125rem;
+  }
+  .site-header {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    max-width: none;
+    margin: 0;
+    padding: 4rem 0 0;
+  }
+  .site-name { font-size: 1.15rem; }
+  .site-header nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 1rem;
+  }
+  .site-header nav .lang { margin-top: 0.75rem; }
+  .site-footer {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    max-width: none;
+    margin: 2.5rem 0 0;
+    padding: 0 0 3rem;
+  }
+  .site-footer::before { margin-bottom: 1.5rem; }
+  .contact { flex-direction: column; gap: 0.55rem; }
+  main {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-width: none;
+    margin: 0;
+    padding: 0 0 6rem;
+  }
+  h1 { margin-top: 3.6rem; }
+  .hero { padding-top: 3.6rem; }
+}
