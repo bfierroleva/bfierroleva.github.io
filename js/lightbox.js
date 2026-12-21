@@ -96,30 +96,4 @@
     }, n * 1200); // stagger figures so they do not all change at once
   });
 
-  // ---------- Companion photos: one common height ----------
-  // When companion photos sit in the right margin (wide screens), all of them get the
-  // height of the shortest entry (its text plus the gap below it), so no photo makes its entry taller and all
-  // photos are the same size. Their width follows a 4:3 frame.
-  var wide = window.matchMedia('(min-width: 86rem)');
-  function sizeFigures() {
-    var root = document.documentElement;
-    var projects = document.querySelectorAll('.project');
-    if (!projects.length || !wide.matches) { root.style.removeProperty('--fig-h'); return; }
-    var min = Infinity;
-    // gap below an entry (the space up to the next one); the last entry of a list has none, so take the largest
-    var gap = 0;
-    Array.prototype.forEach.call(projects, function (p) { gap = Math.max(gap, parseFloat(getComputedStyle(p).marginBottom) || 0); });
-    Array.prototype.forEach.call(projects, function (p) {
-      var parts = Array.prototype.filter.call(p.children, function (c) { return !c.classList.contains('project-fig'); });
-      if (!parts.length) return;
-      var top = parts[0].getBoundingClientRect().top;
-      var bottom = parts[parts.length - 1].getBoundingClientRect().bottom;
-      min = Math.min(min, bottom - top);
-    });
-    if (min !== Infinity) root.style.setProperty('--fig-h', Math.round(min + gap) + 'px');
-  }
-  var t;
-  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(sizeFigures, 120); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeFigures);
-  sizeFigures();
 })();

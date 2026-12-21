@@ -366,7 +366,7 @@ figure { margin: 0; }
 
 /* ---------- Wide screens: images move to a right margin column ---------- */
 @media (min-width: 86rem) {
-  :root { --mcol: 16rem; }
+  :root { --mcol: 18rem; }
   body { grid-template-columns: 15rem minmax(0, calc(47rem + var(--mcol))); }
   main { display: grid; grid-template-columns: minmax(0, 44rem) var(--mcol); column-gap: 3rem; align-content: start; }
   main > * { grid-column: 1; }
@@ -382,20 +382,20 @@ figure { margin: 0; }
   .hero-text { grid-column: 1; padding: 3.6rem 0 1rem; }
   .portrait { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin-top: 4.4rem; }
   .block > .project, .block > .strip, .block > .gallery { grid-column: 1 / -1; }
-  /* All companion photos share one height: that of the shortest entry (set by js/lightbox.js) */
+  /* Companion photos: fixed 4:3 frame filling the margin column. An entry with a photo
+     is therefore at least as tall as the photo; keep such entries long enough to fill it. */
   .project > .project-fig {
     grid-column: 2;
     grid-row: 1 / span 6;
     align-self: start;
-    aspect-ratio: auto;
-    height: var(--fig-h, 9rem);
-    width: min(100%, calc(var(--fig-h, 9rem) * 4 / 3));
+    aspect-ratio: 4 / 3;
+    width: 100%;
     max-width: none;
     margin: 0;
   }
 }
 @media (min-width: 110rem) {
-  :root { --mcol: 20rem; }
+  :root { --mcol: 22rem; }
 }
 
 /* ---------- Photography page: full-width layout ----------
